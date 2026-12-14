@@ -3,3 +3,7 @@
 - Bổ sung vào SPEC.md các quyết định chi tiết: schema sheet, undo/autosave, snap, thép chuẩn, cover theo nhóm thép, view, section.
 - Thêm mục 8b SPEC.md: chi tiết giai đoạn 1 (thư mục dự án, cây sheet, panel, vùng vẽ).
 - Thêm HANDOFF.md: tóm tắt trao đổi để mở phiên khác làm tiếp.
+
+## 14.12.2026 - V1.1.0
+- Chốt 3 mục còn mở của giai đoạn 1 (SPEC.md mục 8c): ID sheet = số + tiền tố loại (M001/L001), ribbon dựng đủ khung tab (nút chưa làm bị mờ), phím tắt mặc định kiểu CAD + trang Settings để đổi phím.
+- HANDOFF.md: cập nhật việc đang dở, đánh dấu sẵn sàng code giai đoạn 1.

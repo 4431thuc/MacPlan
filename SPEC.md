@@ -73,6 +73,12 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 - **Panel sheet**: click ô trạng thái mỗi dòng để đổi xám/vàng/đỏ; thêm, đổi tên, xóa, kéo thả đổi nhóm; nhân đôi, ẩn/hiện, khóa; tìm kiếm/lọc theo tên và trạng thái.
 - **Vùng vẽ**: Plan/Section/3D chia cửa sổ hoạt động, có lưới, orbit, vẽ line 2D đơn giản để thử luồng sheet (màu theo trạng thái xám/vàng/đỏ, lưu/mở dữ liệu thật).
 
+## 8c. Chốt nốt giai đoạn 1 (đợt 7)
+
+- **ID sheet**: số + tiền tố loại, cấp tự động, không đổi: `M001` (model), `L001` (layout)… Tên file = ID (`sheets/M001.json`). Bộ đếm theo từng tiền tố lưu trong `project.json`.
+- **Ribbon**: dựng đủ khung tab File / Model / Reinforcement / Layout / Export. Nút chưa làm hiển thị mờ (disabled), bật dần theo giai đoạn. Giai đoạn 1 chỉ nút File (New/Open/Save), View (chia cửa sổ, lưới, snap), Draw (Line) chạy thật.
+- **Phím tắt**: có bộ mặc định kiểu Allplan/CAD (Ctrl+S/Z/Y, L = Line, F8 ortho, F3 snap, Esc huỷ lệnh, Del xoá, chuột giữa pan/orbit). Có trang **Settings > Shortcuts** để đổi phím; ánh xạ lưu riêng (localStorage + xuất/nhập JSON), lệnh tra theo `commandId`, không gắn cứng phím vào code.
+
 ## 9. Còn mở (hỏi khi tới giai đoạn)
 
 Hình học chi tiết từng cấu kiện xoắn/spline, bảng đầu liên kết, hình uốn BS8666/DIN, template khung tên, format abs (chờ repo abs viewer).
