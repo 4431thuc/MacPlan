@@ -28,3 +28,14 @@
 - Dự án mẫu tổ chức lại thành 4 thư mục chính: General, Model, Rebar, Import (SPEC 8g). Tách model theo cấu kiện (M004–M006), thép theo cấu kiện (M007–M009), thêm detail, legend, axis 3D, title block, mẫu DXF.
 - Cây sheet: 3 ô màu đổi thứ tự xám · vàng · đỏ, ô xám sáng hơn. Dự án trống để cây rỗng, sheet/thư mục thêm được ở gốc.
 
+## 14.12.2026 - V1.6.0
+- Chốt đợt hỏi 12 (SPEC 8h): sửa thuộc tính trong panel, đủ 4 nhóm công cụ 2D, PDF thêm dim/nhãn thép/khổ giấy/hướng, abs để cuối, và thiết kế section box thay Section A/B cố định (hộp 3D + hướng nhìn, thể hiện trong plan, hatch + nét cắt/thấy/khuất, layout tham chiếu section + tỉ lệ riêng).
+
+
+## 14.12.2026 - V1.7.0 (app V0.4.0)
+- Panel Properties sửa trực tiếp thuộc tính (concrete, thép, line/poly/circle/arc/section), sửa nhiều đối tượng cùng loại, có undo; chọn bằng click, Shift, kéo khung (trái→phải = window, phải→trái = crossing).
+- Công cụ 2D mới: Polyline, Rectangle, Circle, Arc, Move, Copy, Rotate, Trim, Extend, Offset (dynamic input theo công cụ). Phím tắt mặc định thêm P/R/C/A/S/M/K/Q/T/X/O, Ctrl+A.
+- Section box thay Section A/B cố định: hộp 3D có hướng nhìn một phía; kết quả đặt thành khung view ngay trong Plan (bê tông cắt có hatch, thép cắt = vòng đặc đúng Ø / nét dày / nét mảnh phía sau, nét khuất đứt). Hộp hiển thị dạng wireframe trong 3D. Kéo khung để đổi vị trí. Dự án mẫu có section A, B trong M007.
+- Bỏ cửa sổ Section A/B và layout 3–4 cửa sổ; còn Plan + 3D (1 hoặc 2 cửa sổ). Undo/redo dùng chung cho mọi sheet bị đổi.
+- PDF: hộp thoại chọn khổ A0–A4 và hướng giấy; bản vẽ có dim, nhãn thép, section; tỉ lệ = annotation scale.
+- Hạn chế đã biết: section chỉ dạng mặt cắt đứng; nét khuất bỏ qua che khuất của chính khối; Trim/Extend chỉ cho line; chưa đặt thép trong cửa sổ section; abs/list thép chi tiết để cuối.

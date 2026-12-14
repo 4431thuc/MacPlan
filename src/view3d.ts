@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { h, makeTip } from './dom';
-import { describe, rebarCopies } from './geom';
+import { describe, linePolylines3D, rebarCopies, secFrame } from './geom';
 import { StatusBar } from './statusbar';
-import { displayed, emit, on, S } from './store';
+import { displayed, isSel, on, S, setSels } from './store';
 import { STATE_COLOR } from './view2d';
 
 export class View3D {
@@ -88,9 +88,21 @@ export class View3D {
             m.userData = { sheetId: d.id, objId: o.id };
             this.content.add(m);
           }
+        } else if (o.type === 'section') {
+          // hộp section: đường bao khối nhìn, cạnh đứng và mũi tên hướng nhìn
+          const f = secFrame(o), P = (u: number, w: number, z: number) => new THREE.Vector3(o.p1[0] + f.u[0] * u + f.w[0] * w, o.p1[1] + f.u[1] * u + f.w[1] * w, z);
+          const c = [P(0, 0, o.z0), P(f.W, 0, o.z0), P(f.W, o.depth, o.z0), P(0, o.depth, o.z0), P(0, 0, o.z1), P(f.W, 0, o.z1), P(f.W, o.depth, o.z1), P(0, o.depth, o.z1)];
+          const idx = [0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7];
+          const g = new THREE.BufferGeometry().setFromPoints(idx.map((i) => c[i]));
+          const ln = new THREE.LineSegments(g, new THREE.LineDashedMaterial({ color: isSel(d.id, o.id) ? 0x3db4f2 : col, dashSize: 80, gapSize: 50 }));
+          ln.computeLineDistances(); this.content.add(ln);
+          const mid = P(f.W / 2, 0, (o.z0 + o.z1) / 2), tip = P(f.W / 2, Math.min(o.depth, 600), (o.z0 + o.z1) / 2);
+          this.content.add(new THREE.ArrowHelper(tip.clone().sub(mid).normalize(), mid, tip.distanceTo(mid), isSel(d.id, o.id) ? 0x3db4f2 : col, 120, 80));
         } else {
-          const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...o.a), new THREE.Vector3(...o.b)]);
-          this.content.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: col })));
+          for (const pl of linePolylines3D(o)) {
+            const vs = pl.pts.map((p) => new THREE.Vector3(...p)); if (pl.closed) vs.push(vs[0].clone());
+            this.content.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(vs), new THREE.LineBasicMaterial({ color: isSel(d.id, o.id) ? 0x3db4f2 : col })));
+          }
         }
       }
     }
@@ -104,7 +116,7 @@ export class View3D {
       const u = o.userData as { sheetId?: string; objId?: string; concrete?: boolean };
       if (!u.sheetId) continue;
       const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
-      const sel = S.sel?.sheetId === u.sheetId && S.sel.objId === u.objId;
+      const sel = !!u.sheetId && !!u.objId && isSel(u.sheetId, u.objId);
       const hv = this.hov?.sheetId === u.sheetId && this.hov.objId === u.objId;
       m.emissive.set(sel ? 0x3db4f2 : hv ? 0xffffff : 0x000000); m.emissiveIntensity = sel ? 0.55 : hv ? 0.45 : 0;
       if (u.concrete) m.opacity = sel ? 0.5 : hv ? 0.42 : u.sheetId && S.project.states[u.sheetId] === 'grey' ? 0.14 : 0.22;
@@ -132,7 +144,7 @@ export class View3D {
     c.addEventListener('pointerleave', () => { this.tip.hide(); if (this.hov) { this.hov = null; this.highlight(); } });
     c.addEventListener('pointerup', (e) => {
       if (!this.down || Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 4) return;
-      S.sel = this.hit(e); emit('selection');
+      const h2 = this.hit(e); setSels(e.shiftKey && h2 ? (isSel(h2.sheetId, h2.objId) ? S.sels.filter((q) => !(q.sheetId === h2.sheetId && q.objId === h2.objId)) : [...S.sels, h2]) : h2 ? [h2] : []);
     });
   }
 }

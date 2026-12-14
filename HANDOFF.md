@@ -28,5 +28,8 @@ Web vẽ thép giống Allplan, nền three.js. Lưu dữ liệu dạng html, md
 - Code nằm ở nhánh `claude/clever-hypatia-vj13j2`, chưa merge vào `main`. Để deploy: merge vào `main`, bật Settings › Pages › Source = GitHub Actions.
 - Đã chốt (SPEC 8c): ID sheet M001/L001, ribbon đủ khung tab, phím tắt mặc định + trang Settings đổi phím. Đợt 8 (SPEC 8d): status bar, tỉ lệ annotation, góc snap. **Không còn câu hỏi mở: sẵn sàng code giai đoạn 1.**
 
+## Bước tiếp theo
+Đợt 12 đã code (V0.4.0): sửa panel, công cụ 2D, section box trong Plan, PDF có dim/khổ giấy. Tiếp theo: người dùng thử bản deploy rồi tinh chỉnh; sau đó giai đoạn 2 (cấu kiện 3D từ plan/section), layout viewport tham chiếu section + tỉ lệ riêng (giai đoạn 4), abs/list thép chi tiết (gần cuối).
+
 ## Quy tắc người dùng
 Trao đổi bằng tiếng Việt; ghi mọi thay đổi vào `history-log.md` (có mã semver); dùng skill `ponytail` mức `full`.

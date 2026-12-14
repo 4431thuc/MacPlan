@@ -5,9 +5,11 @@ import { h, modal, toast } from './dom';
 export const DEFAULTS: Record<string, string> = {
   'file.save': 'Ctrl+S', 'file.open': 'Ctrl+O', 'file.new': 'Ctrl+Alt+N',
   'edit.undo': 'Ctrl+Z', 'edit.redo': 'Ctrl+Y', 'edit.delete': 'Delete', 'edit.cancel': 'Escape',
-  'tool.line': 'L', 'tool.select': 'V', 'view.extents': 'Z',
+  'tool.select': 'V', 'tool.line': 'L', 'tool.polyline': 'P', 'tool.rect': 'R', 'tool.circle': 'C', 'tool.arc': 'A', 'tool.section': 'S',
+  'tool.move': 'M', 'tool.copy': 'K', 'tool.rotate': 'Q', 'tool.trim': 'T', 'tool.extend': 'X', 'tool.offset': 'O', 'edit.selectAll': 'Ctrl+A',
+  'view.extents': 'Z',
   'view.ortho': 'F8', 'view.snap': 'F3', 'view.grid': 'F7', 'view.polar': 'F10',
-  'view.l1': 'Alt+1', 'view.l2': 'Alt+2', 'view.l3': 'Alt+3', 'view.l4': 'Alt+4',
+  'view.l1': 'Alt+1', 'view.l2': 'Alt+2',
   'export.pdf': 'Ctrl+P',
 };
 const LS = 'macplan.shortcuts';
