@@ -1,5 +1,5 @@
-import { h, toast } from './dom';
-import { bounds, distSeg, prims, unproj, type Prim, type ViewKind } from './geom';
+import { h, makeTip, toast } from './dom';
+import { bounds, describe, distSeg, prims, unproj, type Prim, type ViewKind } from './geom';
 import { StatusBar } from './statusbar';
 import { annotationScale, displayed, editRed, emit, fmtNum, newObjId, on, redId, S, UNIT_F } from './store';
 import type { SheetState } from './types';
@@ -19,6 +19,8 @@ export class View2D {
   private cur: { raw: P2; pt: P2; snap: string | null; ray: number | null } | null = null;
   private base: P2 | null = null;
   private hover = false;
+  private hov: { sheetId: string; objId: string } | null = null;
+  private tip!: ReturnType<typeof makeTip>;
   private ptrs = new Map<number, { x: number; y: number }>();
   private moved = 0; private panning = false; private pinch = 0;
   private dyn = h('div', { class: 'dyn' });
@@ -30,9 +32,10 @@ export class View2D {
     const tag = h('div', { class: 'vtag' }, kind === 'plan' ? 'Plan' : kind === 'secX' ? 'Section A (XZ)' : 'Section B (YZ)');
     this.dyn.append(h('label', {}, 'L ', this.dynL), h('label', {}, '∠ ', this.dynA)); this.dyn.style.display = 'none';
     this.el.append(this.canvas, tag, this.dyn, this.status.el);
+    this.tip = makeTip(this.el);
     new ResizeObserver(() => this.resize()).observe(this.el);
     on(['sheets', 'states', 'tree', 'project'], () => { this.layers = null; this.draw(); });
-    on(['ui', 'selection'], () => { if (S.ui.tool !== 'line') this.base = null; this.draw(); });
+    on(['ui', 'selection'], () => { if (S.ui.tool !== 'line') this.base = null; this.canvas.style.cursor = S.ui.tool === 'line' ? 'crosshair' : 'default'; this.draw(); });
     this.bind();
   }
 
@@ -111,6 +114,15 @@ export class View2D {
     }
     return null;
   }
+  private setHover(h2: { sheetId: string; objId: string } | null, x: number, y: number) {
+    const same = h2?.sheetId === this.hov?.sheetId && h2?.objId === this.hov?.objId;
+    if (h2) {
+      const o = S.sheets[h2.sheetId]?.objects.find((q) => q.id === h2.objId);
+      if (o) this.tip.show(describe(o, h2.sheetId), x, y);
+    } else this.tip.hide();
+    if (same) return;
+    this.hov = h2; this.canvas.style.cursor = h2 ? 'pointer' : S.ui.tool === 'line' ? 'crosshair' : 'default'; this.draw();
+  }
   private addLine(a: P2, b: P2): boolean {
     const id = redId();
     if (!id) { toast('Set a sheet to RED (create + edit) in the sheet panel first'); return false; }
@@ -147,7 +159,7 @@ export class View2D {
     const c = this.canvas;
     c.addEventListener('contextmenu', (e) => e.preventDefault());
     c.addEventListener('pointerenter', () => (this.hover = true));
-    c.addEventListener('pointerleave', () => { this.hover = false; if (this.ptrs.size === 0) { this.cur = null; this.status.setCursor(null, null, null, null); this.draw(); } });
+    c.addEventListener('pointerleave', () => { this.hover = false; this.setHover(null, 0, 0); if (this.ptrs.size === 0) { this.cur = null; this.status.setCursor(null, null, null, null); this.draw(); } });
     c.addEventListener('wheel', (e) => {
       e.preventDefault();
       const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -175,6 +187,7 @@ export class View2D {
         if (this.panning && this.moved > 4) { this.ox += dx; this.oy += dy; this.ptrs.set(e.pointerId, { x, y }); this.draw(); return; }
         this.ptrs.set(e.pointerId, { x, y });
       }
+      if (!prev) this.setHover(S.ui.tool === 'select' ? this.pick(x, y) : null, x, y);
       const raw = this.toW(x, y); this.cur = this.compute(raw, x, y);
       const p = this.cur.pt; let ang: number | null = null, len: number | null = null;
       if (this.base) { len = Math.hypot(p[0] - this.base[0], p[1] - this.base[1]); ang = ((Math.atan2(p[1] - this.base[1], p[0] - this.base[0]) * 180 / Math.PI) + 360) % 360; }
@@ -218,7 +231,7 @@ export class View2D {
   private paint() {
     if (!this.w) return;
     const g = this.ctx; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    g.fillStyle = '#1b1f24'; g.fillRect(0, 0, this.w, this.hgt);
+    g.fillStyle = '#14171c'; g.fillRect(0, 0, this.w, this.hgt);
     if (S.ui.grid) this.paintGrid(g);
     const ann = annotationScale();
     const layers = this.getLayers();
@@ -226,12 +239,14 @@ export class View2D {
       const col = STATE_COLOR[l.state];
       for (const p of l.ps) {
         const sel = S.sel?.sheetId === l.id && S.sel.objId === p.obj.id;
-        g.strokeStyle = sel ? '#4cc9f0' : col; g.globalAlpha = l.state === 'grey' ? 0.85 : 1;
-        g.lineWidth = sel ? 2.5 : p.cls === 'rebar' ? Math.min(6, Math.max(1.2, (p.dia ?? 8) * this.s)) : 1.3;
+        const hv = this.hov?.sheetId === l.id && this.hov.objId === p.obj.id;
+        g.strokeStyle = sel ? '#4cc9f0' : hv ? '#ffffff' : col; g.globalAlpha = l.state === 'grey' && !hv ? 0.85 : 1;
+        g.lineWidth = (sel ? 2.5 : p.cls === 'rebar' ? Math.min(6, Math.max(1.2, (p.dia ?? 8) * this.s)) : 1.3) + (hv ? 1.5 : 0);
         g.lineJoin = 'round'; g.lineCap = 'round';
         g.beginPath();
         p.pts.forEach(([u, v], i) => { const [x, y] = this.toS(u, v); i ? g.lineTo(x, y) : g.moveTo(x, y); });
         if (p.closed) g.closePath();
+        if (hv && p.closed) { g.fillStyle = 'rgba(255,255,255,.08)'; g.fill(); }
         g.stroke();
       }
       g.globalAlpha = 1; g.fillStyle = col; g.strokeStyle = col;

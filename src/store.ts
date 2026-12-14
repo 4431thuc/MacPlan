@@ -75,7 +75,7 @@ export function addSheet(parentId: string | undefined, kind: 'model' | 'layout')
   const id = nextId(kind === 'model' ? 'M' : 'L');
   const n: TreeNode = { type: 'sheet', id, name: kind === 'model' ? 'New model sheet' : 'New layout' };
   S.sheets[id] = { id, kind, annotationScale: S.project.annotationScale, objects: [], ...(kind === 'layout' ? { paper: 'A3' } : {}) };
-  const list = p && p.type === 'folder' ? p.children! : S.project.tree[0]?.children ?? S.project.tree;
+  const list = p && p.type === 'folder' ? p.children! : S.project.tree;
   list.push(n);
   if (p) p.open = true;
   changedTree();
@@ -195,8 +195,8 @@ export function blankProject(): Bundle {
   return {
     project: {
       app: 'MacPlan', format: 1, name: 'New Project', units: 'mm', annotationScale: 50,
-      counters: { M: 0, L: 0, F: 1 },
-      tree: [{ type: 'folder', id: 'F001', name: 'New Project', open: true, children: [] }], states: {},
+      counters: { M: 0, L: 0, F: 0 },
+      tree: [], states: {},
     },
     sheets: {},
   };

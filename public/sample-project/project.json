@@ -5,81 +5,191 @@
  "units": "mm",
  "annotationScale": 50,
  "counters": {
-  "M": 4,
-  "L": 1,
-  "F": 5
+  "M": 10,
+  "L": 2,
+  "F": 14
  },
  "tree": [
   {
    "type": "folder",
    "id": "F001",
-   "name": "Sample Project",
+   "name": "General",
    "open": true,
    "children": [
     {
      "type": "folder",
-     "id": "F002",
+     "id": "F005",
+     "name": "Details",
+     "open": true,
+     "children": [
+      {
+       "type": "sheet",
+       "id": "M001",
+       "name": "Detail: beam section 300/500"
+      }
+     ]
+    },
+    {
+     "type": "folder",
+     "id": "F006",
+     "name": "Title blocks",
+     "open": true,
+     "children": [
+      {
+       "type": "sheet",
+       "id": "L001",
+       "name": "Title block A3 (template)"
+      },
+      {
+       "type": "sheet",
+       "id": "L002",
+       "name": "A3 - Beam B1 general arrangement"
+      }
+     ]
+    },
+    {
+     "type": "folder",
+     "id": "F007",
+     "name": "Legends",
+     "open": true,
+     "children": [
+      {
+       "type": "sheet",
+       "id": "M002",
+       "name": "Legend: bar diameters"
+      }
+     ]
+    },
+    {
+     "type": "folder",
+     "id": "F008",
+     "name": "Axis 3D",
+     "open": true,
+     "children": [
+      {
+       "type": "sheet",
+       "id": "M003",
+       "name": "Axis 3D (XYZ)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "folder",
+   "id": "F002",
+   "name": "Model",
+   "open": true,
+   "children": [
+    {
+     "type": "folder",
+     "id": "F009",
      "name": "Building A",
      "open": true,
      "children": [
       {
        "type": "folder",
-       "id": "F003",
+       "id": "F010",
        "name": "Ground Floor",
        "open": true,
        "children": [
         {
          "type": "sheet",
-         "id": "M001",
-         "name": "Concrete: beam B1 + column C1"
+         "id": "M004",
+         "name": "Beam B1"
         },
         {
          "type": "sheet",
-         "id": "M002",
-         "name": "Rebar: beam B1 + column C1"
+         "id": "M005",
+         "name": "Column C1"
         }
        ]
       },
       {
        "type": "folder",
-       "id": "F004",
+       "id": "F011",
        "name": "Foundation",
        "open": true,
        "children": [
         {
          "type": "sheet",
-         "id": "M003",
-         "name": "Concrete: footing F1"
-        },
-        {
-         "type": "sheet",
-         "id": "M004",
-         "name": "Rebar: footing F1 mesh"
-        }
-       ]
-      },
-      {
-       "type": "folder",
-       "id": "F005",
-       "name": "Layouts",
-       "open": true,
-       "children": [
-        {
-         "type": "sheet",
-         "id": "L001",
-         "name": "A3 - Beam B1 general arrangement"
+         "id": "M006",
+         "name": "Footing F1"
         }
        ]
       }
      ]
     }
    ]
+  },
+  {
+   "type": "folder",
+   "id": "F003",
+   "name": "Rebar",
+   "open": true,
+   "children": [
+    {
+     "type": "folder",
+     "id": "F012",
+     "name": "Building A",
+     "open": true,
+     "children": [
+      {
+       "type": "folder",
+       "id": "F013",
+       "name": "Ground Floor",
+       "open": true,
+       "children": [
+        {
+         "type": "sheet",
+         "id": "M007",
+         "name": "Rebar: beam B1"
+        },
+        {
+         "type": "sheet",
+         "id": "M008",
+         "name": "Rebar: column C1"
+        }
+       ]
+      },
+      {
+       "type": "folder",
+       "id": "F014",
+       "name": "Foundation",
+       "open": true,
+       "children": [
+        {
+         "type": "sheet",
+         "id": "M009",
+         "name": "Rebar: footing F1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "folder",
+   "id": "F004",
+   "name": "Import",
+   "open": true,
+   "children": [
+    {
+     "type": "sheet",
+     "id": "M010",
+     "name": "DXF import (sample)"
+    }
+   ]
   }
  ],
  "states": {
-  "M001": "grey",
-  "M002": "red",
-  "M003": "grey",
-  "M004": "yellow"
+  "M004": "grey",
+  "M005": "grey",
+  "M006": "grey",
+  "M007": "red",
+  "M008": "yellow",
+  "M009": "yellow",
+  "M010": "grey"
  }
 }

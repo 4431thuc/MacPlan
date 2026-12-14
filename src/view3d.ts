@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { h } from './dom';
-import { rebarCopies } from './geom';
+import { h, makeTip } from './dom';
+import { describe, rebarCopies } from './geom';
 import { StatusBar } from './statusbar';
-import { displayed, on } from './store';
+import { displayed, emit, on, S } from './store';
 import { STATE_COLOR } from './view2d';
 
 export class View3D {
@@ -16,22 +16,29 @@ export class View3D {
   private ctl: OrbitControls;
   private content = new THREE.Group();
   private raf = 0; private needFit = true;
+  private ray = new THREE.Raycaster();
+  private tip: ReturnType<typeof makeTip>;
+  private hov: { sheetId: string; objId: string } | null = null;
+  private down: { x: number; y: number } | null = null;
 
   constructor() {
     THREE.Object3D.DEFAULT_UP.set(0, 0, 1); // Z hướng lên như Allplan
     this.cam.up.set(0, 0, 1);
-    this.scene.background = new THREE.Color(0x1b1f24);
+    this.scene.background = new THREE.Color(0x14171c);
     this.scene.add(new THREE.AmbientLight(0xffffff, 0.8));
     const d = new THREE.DirectionalLight(0xffffff, 1.4); d.position.set(3000, -4000, 6000); this.scene.add(d);
     const grid = new THREE.GridHelper(20000, 40, 0x4a525c, 0x2c323a); grid.rotation.x = Math.PI / 2; this.scene.add(grid);
     this.scene.add(new THREE.AxesHelper(1000), this.content);
     this.host.append(this.renderer.domElement);
     this.el.append(this.host, h('div', { class: 'vtag' }, '3D'), this.status.el);
+    this.tip = makeTip(this.el);
+    this.bindPick();
     this.ctl = new OrbitControls(this.cam, this.renderer.domElement);
     this.ctl.enableDamping = false;
     this.ctl.addEventListener('change', () => this.draw());
     new ResizeObserver(() => this.resize()).observe(this.host);
     on(['sheets', 'states', 'tree', 'project'], () => { this.rebuild(); });
+    on('selection', () => this.highlight());
     this.rebuild();
   }
 
@@ -68,6 +75,7 @@ export class View3D {
           const g = new THREE.BoxGeometry(o.size[0], o.size[1], o.size[2]);
           const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: d.state === 'grey' ? 0.14 : 0.22, depthWrite: false }));
           m.position.set(o.min[0] + o.size[0] / 2, o.min[1] + o.size[1] / 2, o.min[2] + o.size[2] / 2);
+          m.userData = { sheetId: d.id, objId: o.id, concrete: true };
           m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: col })));
           this.content.add(m);
         } else if (o.type === 'rebar') {
@@ -77,6 +85,7 @@ export class View3D {
             const m = new THREE.Mesh(new THREE.CylinderGeometry(o.dia / 2, o.dia / 2, len, 8), mat);
             m.position.copy(a).add(b).multiplyScalar(0.5);
             m.quaternion.setFromUnitVectors(up, b.clone().sub(a).normalize());
+            m.userData = { sheetId: d.id, objId: o.id };
             this.content.add(m);
           }
         } else {
@@ -85,6 +94,45 @@ export class View3D {
         }
       }
     }
+    this.highlight();
     if (this.needFit && this.content.children.length && this.host.clientWidth > 4) { this.needFit = false; this.fit(); } else this.draw();
+  }
+
+  /** Tô sáng đối tượng đang hover / đang chọn. */
+  private highlight() {
+    for (const o of this.content.children) {
+      const u = o.userData as { sheetId?: string; objId?: string; concrete?: boolean };
+      if (!u.sheetId) continue;
+      const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
+      const sel = S.sel?.sheetId === u.sheetId && S.sel.objId === u.objId;
+      const hv = this.hov?.sheetId === u.sheetId && this.hov.objId === u.objId;
+      m.emissive.set(sel ? 0x3db4f2 : hv ? 0xffffff : 0x000000); m.emissiveIntensity = sel ? 0.55 : hv ? 0.45 : 0;
+      if (u.concrete) m.opacity = sel ? 0.5 : hv ? 0.42 : u.sheetId && S.project.states[u.sheetId] === 'grey' ? 0.14 : 0.22;
+    }
+    this.draw();
+  }
+  private hit(e: PointerEvent) {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    this.ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.cam);
+    // thép (nhỏ) ưu tiên hơn khối bê tông trong suốt
+    const hits = this.ray.intersectObjects(this.content.children.filter((o) => o.userData.sheetId), false);
+    const pick = hits.find((x) => !x.object.userData.concrete) ?? hits[0];
+    return pick ? { sheetId: pick.object.userData.sheetId as string, objId: pick.object.userData.objId as string } : null;
+  }
+  private bindPick() {
+    const c = this.renderer.domElement;
+    c.addEventListener('pointerdown', (e) => { this.down = { x: e.clientX, y: e.clientY }; });
+    c.addEventListener('pointermove', (e) => {
+      if (e.buttons) { this.tip.hide(); return; }
+      const hv = this.hit(e), r = c.getBoundingClientRect();
+      if (hv) { const o = S.sheets[hv.sheetId]?.objects.find((q) => q.id === hv.objId); if (o) this.tip.show(describe(o, hv.sheetId), e.clientX - r.left, e.clientY - r.top); } else this.tip.hide();
+      c.style.cursor = hv ? 'pointer' : '';
+      if (hv?.sheetId !== this.hov?.sheetId || hv?.objId !== this.hov?.objId) { this.hov = hv; this.highlight(); }
+    });
+    c.addEventListener('pointerleave', () => { this.tip.hide(); if (this.hov) { this.hov = null; this.highlight(); } });
+    c.addEventListener('pointerup', (e) => {
+      if (!this.down || Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 4) return;
+      S.sel = this.hit(e); emit('selection');
+    });
   }
 }

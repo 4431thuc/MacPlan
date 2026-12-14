@@ -18,3 +18,13 @@
 - Giao diện điện thoại (viewer) và workflow deploy GitHub Pages khi push vào `main`.
 - Thêm README.md và SPEC mục 8e.
 
+## 14.12.2026 - V1.4.0 (app V0.2.0)
+- Popup chọn dự án khi mở trang (tiếp tục phiên, mẫu, mở thư mục/file, tạo trống); tách bundle, tải three.js và jsPDF muộn.
+- Panel trái/phải thu gọn được; cây sheet có mã trước tên và 3 ô màu nhanh (bấm lại để Off).
+- Làm lại style (icon SVG, bo góc, màu), thêm hiệu ứng hover cho giao diện, view 2D/3D (tô sáng + tooltip), bấm chọn đối tượng trong 3D.
+- SPEC mục 8f.
+
+## 14.12.2026 - V1.5.0 (app V0.3.0)
+- Dự án mẫu tổ chức lại thành 4 thư mục chính: General, Model, Rebar, Import (SPEC 8g). Tách model theo cấu kiện (M004–M006), thép theo cấu kiện (M007–M009), thêm detail, legend, axis 3D, title block, mẫu DXF.
+- Cây sheet: 3 ô màu đổi thứ tự xám · vàng · đỏ, ô xám sáng hơn. Dự án trống để cây rỗng, sheet/thư mục thêm được ở gốc.
+

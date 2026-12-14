@@ -1,4 +1,3 @@
-import { jsPDF } from 'jspdf';
 import { bounds, kgPerM, prims, rebarLength, SCALES, VIEW_NAMES, type Prim, type ViewKind } from './geom';
 import { annotationScale, displayed, redId, S, sheetName } from './store';
 import type { RebarObj } from './types';
@@ -59,12 +58,13 @@ export function showRebarList() {
 const PAPER: Record<string, [number, number]> = { A4: [297, 210], A3: [420, 297], A2: [594, 420], A1: [841, 594], A0: [1189, 841] };
 const COL = { grey: [120, 125, 132], yellow: [214, 150, 0], red: [214, 40, 40] } as const;
 
-export function exportPdf(kind: ViewKind = 'plan', paper = 'A3') {
+export async function exportPdf(kind: ViewKind = 'plan', paper = 'A3'): Promise<boolean> {
   if (kind === '3d') kind = 'plan';
   const layers = displayed().map((d) => ({ d, ps: prims(kind, d.sheet.objects) }));
   const all: Prim[] = layers.flatMap((l) => l.ps);
   const bb = bounds(all);
-  if (!bb) return toast('Nothing to export: set a sheet to grey/yellow/red first');
+  if (!bb) { toast('Nothing to export: set a sheet to grey/yellow/red first'); return false; }
+  const { jsPDF } = await import('jspdf');
   const [pw, ph] = PAPER[paper];
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [pw, ph] });
   const m = 10, tbH = 28;
@@ -110,4 +110,5 @@ export function exportPdf(kind: ViewKind = 'plan', paper = 'A3') {
   doc.text(`Date: ${new Date().toISOString().slice(0, 10)}`, pw - m - 60, ty + 18);
   doc.text(`Paper: ${paper}   Units: mm   Red sheet: ${redId() ?? '-'}`, pw - m - 100, ty + 24);
   doc.save(`${S.project.name.replace(/\W+/g, '_')}_${kind}.pdf`);
+  return true;
 }

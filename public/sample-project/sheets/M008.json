@@ -1,0 +1,65 @@
+{
+ "id": "M008",
+ "kind": "model",
+ "annotationScale": 50,
+ "objects": [
+  {
+   "id": "r1",
+   "type": "rebar",
+   "hostId": "C1",
+   "pos": 4,
+   "dia": 20,
+   "grade": "B500B",
+   "cover": 30,
+   "points": [
+    [
+     -350,
+     0,
+     -2400
+    ],
+    [
+     -350,
+     0,
+     400
+    ]
+   ],
+   "array": {
+    "count": 2,
+    "step": [
+     300,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "r2",
+   "type": "rebar",
+   "hostId": "C1",
+   "pos": 5,
+   "dia": 20,
+   "grade": "B500B",
+   "cover": 30,
+   "points": [
+    [
+     -350,
+     300,
+     -2400
+    ],
+    [
+     -350,
+     300,
+     400
+    ]
+   ],
+   "array": {
+    "count": 2,
+    "step": [
+     300,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

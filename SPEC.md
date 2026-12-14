@@ -88,11 +88,29 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 ## 8e. Giai đoạn 1 đã làm (V0.1.0, đợt 9)
 
 - **Web PC là chính**, điện thoại dùng để xem: màn hình ≤ 860 px chuyển sang chế độ viewer (1 cửa sổ + thanh tab Plan/Section A/Section B/3D, cây sheet dạng ngăn kéo, ẩn công cụ vẽ). Vẫn xuất PDF và danh sách thép được trên điện thoại.
-- **Dự án mẫu** trong `public/sample-project/`: cây `Sample Project > Building A > Ground Floor / Foundation / Layouts`; model M001 (dầm B1 + cột C1), thép M002 (5 pos), model M003 (móng F1), thép M004 (lưới móng), layout L001 (chờ giai đoạn 4). Trạng thái mẫu: M002 đỏ, M004 vàng, M001/M003 xám.
+- **Dự án mẫu** trong `public/sample-project/`: xem mục 8g (cây 4 thư mục chính).
 - **Kỹ thuật**: 3D dùng three.js (Z hướng lên, orbit); Plan/Section vẽ bằng Canvas 2D (nét dày, chữ, dim, hatch sau này, và cùng hình học với PDF). 4 loại view: Plan (XY), Section A (XZ), Section B (YZ), 3D. Section hiện là hình chiếu, chưa phải mặt cắt vẽ trên plan (làm ở giai đoạn 2–3).
 - **Thêm so với kế hoạch**: trạng thái "Off" (sheet không hiển thị); khóa sheet chỉ cho xám; bundle 1 file `.macplan.json` để mở/lưu khi trình duyệt không có File System Access API (Firefox, Safari, điện thoại); xuất PDF vector (khổ A3, tỉ lệ = annotation scale, tự tăng tỉ lệ nếu không vừa) và bảng thép CSV/dialog (chỉ tính sheet vàng + đỏ).
 - **Chưa làm ở giai đoạn 1**: chọn/sửa thuộc tính trong panel, di chuyển (move), hatch bê tông, dim trong PDF, layout thật, XLSX, IFC, DXF, abs.
 - **Deploy**: `.github/workflows/deploy.yml` build Vite và đưa lên GitHub Pages mỗi khi push vào `main`. Vite `base: './'` nên chạy ở mọi đường dẫn.
+
+## 8f. Tinh chỉnh giai đoạn 1 (V0.2.0, đợt 10)
+
+- **Popup chọn dự án luôn hiện khi mở trang**, trang chưa tải gì cho tới khi chọn: Tiếp tục phiên gần nhất (autosave, kèm tên/số sheet/giờ lưu), Dự án mẫu, Mở thư mục (Chrome/Edge), Mở file `.macplan.json`, Tạo dự án trống (tên, đơn vị, tỉ lệ annotation). Mở lại bằng File › Projects (đóng được). Bản tải đầu chỉ ~18 KB; three.js + giao diện (`app`) tải sau khi chọn, jsPDF tải khi xuất PDF.
+- **Panel trái/phải thu gọn thành thanh hẹp** (nút ‹ ›, bấm thanh để mở lại), nhớ trạng thái.
+- **Cây sheet**: mã sheet đứng trước tên; 3 ô màu đỏ · vàng · xám trước mã. Bấm ô = đặt trạng thái, bấm lại ô đang sáng = Off. Sheet khóa chỉ dùng được ô xám.
+- **Style**: nền tối kiểu CAD, icon SVG đồng bộ, bo góc, bóng, hiệu ứng chuyển. **Hover**: nút ribbon, tab, dòng cây, ô màu, thẻ popup; trong view 2D và 3D, đối tượng dưới con trỏ sáng lên kèm tooltip (tên, loại, kích thước/pos, sheet); bấm trong 3D cũng chọn đối tượng (đồng bộ với 2D).
+- Còn lại chưa làm: chọn/sửa thuộc tính trong panel, move, mặt cắt thật.
+
+## 8g. Cây thư mục mẫu 4 mục chính (V0.3.0, đợt 11)
+
+- Dự án mẫu không còn thư mục gốc; mức trên cùng là 4 thư mục (chỉ là gợi ý, người dùng sửa/xóa/đổi tên tự do, dự án trống không tự tạo):
+  - **General**: Details (M001 mặt cắt dầm 300/500), Title blocks (L001 khung tên A3, L002 layout mẫu), Legends (M002), Axis 3D (M003)
+  - **Model**: Building A › Ground Floor (M004 dầm B1, M005 cột C1), Foundation (M006 móng F1), mỗi cấu kiện một sheet
+  - **Rebar**: phản chiếu cây Model: M007 thép dầm, M008 thép cột, M009 thép móng (số pos duy nhất toàn dự án)
+  - **Import**: M010 mẫu DXF giả lập (đường biên + lưới trục), chờ giai đoạn IFC/DXF
+- ID giữ nguyên tiền tố M (sheet model, gồm cả thép/import/general) và L (layout).
+- 3 ô màu trong cây sheet đặt theo thứ tự **xám · vàng · đỏ**, ô xám sáng hơn.
 
 ## 9. Còn mở (hỏi khi tới giai đoạn)
 
