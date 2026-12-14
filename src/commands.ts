@@ -1,5 +1,7 @@
 import { exportCsv, exportPdf, showRebarList } from './export';
 import { forgetFolder, hasFSA, loadSample, openBundleFile, openFolder, saveFolder, downloadBundle } from './io';
+import { showStart } from './startup';
+import type { Bundle } from './types';
 import { h, modal, toast } from './dom';
 import { blankProject, editRed, emit, redo, S, setProject, setUnits, undo } from './store';
 import { cancelDrawing, visibleKinds, zoomExtents } from './viewmgr';
@@ -17,12 +19,14 @@ const flag = (k: 'ortho' | 'polar' | 'snap' | 'grid') => () => { S.ui[k] = !S.ui
 const lay = (m: LayoutMode) => () => { S.ui.layout = m; emit('ui'); setTimeout(zoomExtents, 60); };
 const act = (k: ViewKind) => () => { S.ui.active = k; emit('ui'); };
 
-add('file.new', 'New project', () => { if (!confirmLose()) return; forgetFolder(); setProject(blankProject()); setTimeout(zoomExtents, 50); });
-add('file.open', 'Open project folder', () => hasFSA() ? guard(openFolder().then(() => setTimeout(zoomExtents, 50))) : guard(openBundleFile().then(() => setTimeout(zoomExtents, 50))));
-add('file.openBundle', 'Open project file (.json)', () => guard(openBundleFile().then(() => setTimeout(zoomExtents, 50))));
+const load = (b: Bundle) => { setProject(b); S.ui.units = S.project.units ?? 'mm'; setTimeout(zoomExtents, 50); };
+add('file.projects', 'Projects (start screen)', () => showStart({ closable: true, onLoaded: (b) => { if (confirmLose()) load(b); } }));
+add('file.new', 'New project', () => { if (!confirmLose()) return; forgetFolder(); load(blankProject()); });
+add('file.open', 'Open project folder', () => guard((hasFSA() ? openFolder() : openBundleFile()).then((b) => confirmLose() && load(b))));
+add('file.openBundle', 'Open project file (.json)', () => guard(openBundleFile().then((b) => confirmLose() && load(b))));
 add('file.save', 'Save', () => guard(saveFolder().then((r) => toast(r === 'folder' ? 'Saved to project folder' : 'Downloaded project file'))));
 add('file.saveBundle', 'Download project file', () => { downloadBundle(); toast('Downloaded project file'); });
-add('file.sample', 'Load sample project', () => { if (!confirmLose()) return; guard(loadSample().then((b) => { forgetFolder(); setProject(b); setTimeout(zoomExtents, 50); })); });
+add('file.sample', 'Load sample project', () => { if (!confirmLose()) return; guard(loadSample().then(load)); });
 add('file.shortcuts', 'Settings: keyboard shortcuts', showShortcuts);
 add('edit.undo', 'Undo (red sheet)', undo);
 add('edit.redo', 'Redo (red sheet)', redo);
@@ -44,7 +48,7 @@ add('view.ortho', 'Ortho', flag('ortho')); add('view.polar', 'Angle snap', flag(
 add('view.units', 'Units mm/cm/m', () => setUnits(S.ui.units === 'mm' ? 'cm' : S.ui.units === 'cm' ? 'm' : 'mm'));
 add('export.pdf', 'Export drawing PDF', () => {
   const k = visibleKinds().find((x) => x !== '3d') ?? 'plan'; const kind = S.ui.active !== '3d' ? S.ui.active : k;
-  exportPdf(kind); toast('PDF exported');
+  guard(exportPdf(kind).then((ok) => ok && toast('PDF exported')));
 });
 add('export.rebar', 'Rebar list', showRebarList);
 add('export.csv', 'Rebar list CSV', exportCsv);

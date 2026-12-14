@@ -94,6 +94,14 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 - **Chưa làm ở giai đoạn 1**: chọn/sửa thuộc tính trong panel, di chuyển (move), hatch bê tông, dim trong PDF, layout thật, XLSX, IFC, DXF, abs.
 - **Deploy**: `.github/workflows/deploy.yml` build Vite và đưa lên GitHub Pages mỗi khi push vào `main`. Vite `base: './'` nên chạy ở mọi đường dẫn.
 
+## 8f. Tinh chỉnh giai đoạn 1 (V0.2.0, đợt 10)
+
+- **Popup chọn dự án luôn hiện khi mở trang**, trang chưa tải gì cho tới khi chọn: Tiếp tục phiên gần nhất (autosave, kèm tên/số sheet/giờ lưu), Dự án mẫu, Mở thư mục (Chrome/Edge), Mở file `.macplan.json`, Tạo dự án trống (tên, đơn vị, tỉ lệ annotation). Mở lại bằng File › Projects (đóng được). Bản tải đầu chỉ ~18 KB; three.js + giao diện (`app`) tải sau khi chọn, jsPDF tải khi xuất PDF.
+- **Panel trái/phải thu gọn thành thanh hẹp** (nút ‹ ›, bấm thanh để mở lại), nhớ trạng thái.
+- **Cây sheet**: mã sheet đứng trước tên; 3 ô màu đỏ · vàng · xám trước mã. Bấm ô = đặt trạng thái, bấm lại ô đang sáng = Off. Sheet khóa chỉ dùng được ô xám.
+- **Style**: nền tối kiểu CAD, icon SVG đồng bộ, bo góc, bóng, hiệu ứng chuyển. **Hover**: nút ribbon, tab, dòng cây, ô màu, thẻ popup; trong view 2D và 3D, đối tượng dưới con trỏ sáng lên kèm tooltip (tên, loại, kích thước/pos, sheet); bấm trong 3D cũng chọn đối tượng (đồng bộ với 2D).
+- Còn lại chưa làm: chọn/sửa thuộc tính trong panel, move, mặt cắt thật.
+
 ## 9. Còn mở (hỏi khi tới giai đoạn)
 
 Hình học chi tiết từng cấu kiện xoắn/spline, bảng đầu liên kết, hình uốn BS8666/DIN, template khung tên, format abs (chờ repo abs viewer).

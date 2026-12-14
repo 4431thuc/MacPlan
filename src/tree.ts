@@ -1,4 +1,4 @@
-import { h, popup, toast } from './dom';
+import { h, toast } from './dom';
 import {
   addFolder, addSheet, duplicateNode, emit, findNode, moveNode, on, removeNode, renameNode, S, setState, toggleFlag,
 } from './store';
@@ -6,7 +6,7 @@ import type { SheetState, TreeNode } from './types';
 
 let query = '', filter = '';
 const stOf = (id: string): SheetState | '' => S.project.states[id] ?? '';
-const STL: Record<string, string> = { red: 'Red · create + edit', yellow: 'Yellow · edit', grey: 'Grey · view', '': 'Off' };
+const STL: Record<string, string> = { red: 'Red · create + edit', yellow: 'Yellow · edit', grey: 'Grey · view only', '': 'Off' };
 
 function visible(n: TreeNode): boolean {
   const q = query.trim().toLowerCase();
@@ -48,18 +48,19 @@ export function createTree(): HTMLElement {
       c.onclick = (e) => { e.stopPropagation(); n.open = !n.open; emit('tree'); };
       r.append(c, h('span', { class: 'ico' }, '▣'));
     } else {
-      const s = h('button', { class: 'stcell st-' + (st || 'off'), title: STL[st] + ' — click to change' }, '');
-      s.onclick = (e) => {
-        e.stopPropagation(); const b = s.getBoundingClientRect();
-        popup(b.left, b.bottom + 2, (['red', 'yellow', 'grey', ''] as const).map((v) => ({
-          label: STL[v], cls: 'pi-' + (v || 'off'),
-          run: () => {
-            if (S.sheets[n.id]?.kind === 'layout' && (v === 'red' || v === 'yellow')) return toast('Layout editing comes in phase 4');
-            const err = setState(n.id, v || null); if (err) toast(err);
-          },
-        })));
-      };
-      r.append(s, h('span', { class: 'ico' }, S.sheets[n.id]?.kind === 'layout' ? '▤' : '▦'));
+      // 3 ô màu nhanh: đỏ · vàng · xám. Bấm ô chưa chọn = đặt trạng thái; bấm lại ô đang chọn = tắt (Off).
+      const tri = h('span', { class: 'tri' });
+      for (const v of ['red', 'yellow', 'grey'] as const) {
+        const dis = !!n.locked && v !== 'grey';
+        const c = h('button', { class: `cell c-${v}${st === v ? ' on' : ''}${dis ? ' dis' : ''}`, title: `${STL[v]}${st === v ? ' — click again to turn off' : ''}${dis ? ' (locked)' : ''}` });
+        c.onclick = (e) => {
+          e.stopPropagation();
+          if (S.sheets[n.id]?.kind === 'layout' && v !== 'grey') return toast('Layout editing comes in phase 4');
+          const err = setState(n.id, st === v ? null : v); if (err) toast(err);
+        };
+        tri.append(c);
+      }
+      r.append(tri, h('span', { class: 'idtag' }, n.id));
     }
     const name = h('span', { class: 'nm' }, n.name);
     name.ondblclick = (e) => {
@@ -70,7 +71,6 @@ export function createTree(): HTMLElement {
       i.onblur = () => done(true);
     };
     r.append(name);
-    if (n.type === 'sheet') r.append(h('span', { class: 'idtag' }, n.id));
     const hb = h('button', { class: 'mini', title: n.hidden ? 'Show' : 'Hide' }, n.hidden ? '◌' : '◉'); hb.onclick = (e) => { e.stopPropagation(); toggleFlag(n.id, 'hidden'); };
     const lb = h('button', { class: 'mini' + (n.locked ? ' on' : ''), title: n.locked ? 'Unlock' : 'Lock' }, n.locked ? '🔒' : '🔓'); lb.onclick = (e) => { e.stopPropagation(); toggleFlag(n.id, 'locked'); };
     if (n.type === 'sheet') r.append(hb, lb);

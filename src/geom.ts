@@ -60,3 +60,9 @@ export function distSeg(px: number, py: number, ax: number, ay: number, bx: numb
   t = Math.max(0, Math.min(1, t));
   return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
 }
+
+export function describe(o: Obj, sheetId: string): string {
+  if (o.type === 'concrete') return `${o.name} · ${o.kind} · ${o.size.join('×')} · ${o.grade ?? ''}  [${sheetId}]`;
+  if (o.type === 'rebar') return `Pos ${o.pos} · ${Math.max(1, o.array?.count ?? 1)}Ø${o.dia} ${o.grade}${o.hostId ? ' · host ' + o.hostId : ''}  [${sheetId}]`;
+  return `Line ${o.id}  [${sheetId}]`;
+}

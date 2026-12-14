@@ -40,3 +40,15 @@ export function popup(x: number, y: number, items: { label: string; cls?: string
   const away = (e: Event) => { if (!p.contains(e.target as Node)) { p.remove(); document.removeEventListener('pointerdown', away, true); } };
   setTimeout(() => document.addEventListener('pointerdown', away, true), 0);
 }
+
+/** Tooltip nhỏ bám theo con trỏ trong một view. */
+export function makeTip(host: HTMLElement) {
+  const el = h('div', { class: 'tip' }); el.style.display = 'none'; host.append(el);
+  return {
+    show(text: string, x: number, y: number) {
+      el.textContent = text; el.style.display = '';
+      el.style.left = Math.min(x + 14, host.clientWidth - el.offsetWidth - 6) + 'px'; el.style.top = Math.max(4, y - 30) + 'px';
+    },
+    hide() { el.style.display = 'none'; },
+  };
+}

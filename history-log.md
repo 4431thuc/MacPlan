@@ -18,3 +18,9 @@
 - Giao diện điện thoại (viewer) và workflow deploy GitHub Pages khi push vào `main`.
 - Thêm README.md và SPEC mục 8e.
 
+## 14.12.2026 - V1.4.0 (app V0.2.0)
+- Popup chọn dự án khi mở trang (tiếp tục phiên, mẫu, mở thư mục/file, tạo trống); tách bundle, tải three.js và jsPDF muộn.
+- Panel trái/phải thu gọn được; cây sheet có mã trước tên và 3 ô màu nhanh (bấm lại để Off).
+- Làm lại style (icon SVG, bo góc, màu), thêm hiệu ứng hover cho giao diện, view 2D/3D (tô sáng + tooltip), bấm chọn đối tượng trong 3D.
+- SPEC mục 8f.
+
