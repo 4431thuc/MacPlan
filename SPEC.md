@@ -66,6 +66,13 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 - **View**: chia 2–4 cửa sổ (Plan, Section, 3D), kéo đổi kích thước; section định nghĩa bằng mặt phẳng cắt vẽ trên plan.
 - **Section trong layout**: tính lại 2D từ model 3D (cắt hình học), nét thấy/khuất, hatch bê tông, liên kết với model.
 
+## 8b. Chi tiết giai đoạn 1
+
+- **Thư mục dự án**: `project.json` (cây thư mục/sheet) + `sheets/` (mỗi sheet 1 file, đặt tên theo id nội bộ) + `notes/` (.md) + `export/` (.html…).
+- **Cây**: như Allplan, nhiều tầng thư mục; mỗi thư mục chứa được cả thư mục con và sheet. Sheet có **ID** (tự cấp, ổn định) và **tên** người dùng sửa được; đổi tên/số không đổi tên file, không hỏng tham chiếu.
+- **Panel sheet**: click ô trạng thái mỗi dòng để đổi xám/vàng/đỏ; thêm, đổi tên, xóa, kéo thả đổi nhóm; nhân đôi, ẩn/hiện, khóa; tìm kiếm/lọc theo tên và trạng thái.
+- **Vùng vẽ**: Plan/Section/3D chia cửa sổ hoạt động, có lưới, orbit, vẽ line 2D đơn giản để thử luồng sheet (màu theo trạng thái xám/vàng/đỏ, lưu/mở dữ liệu thật).
+
 ## 9. Còn mở (hỏi khi tới giai đoạn)
 
 Hình học chi tiết từng cấu kiện xoắn/spline, bảng đầu liên kết, hình uốn BS8666/DIN, template khung tên, format abs (chờ repo abs viewer).
