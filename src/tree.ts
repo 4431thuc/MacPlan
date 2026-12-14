@@ -50,7 +50,7 @@ export function createTree(): HTMLElement {
     } else {
       // 3 ô màu nhanh: đỏ · vàng · xám. Bấm ô chưa chọn = đặt trạng thái; bấm lại ô đang chọn = tắt (Off).
       const tri = h('span', { class: 'tri' });
-      for (const v of ['red', 'yellow', 'grey'] as const) {
+      for (const v of ['grey', 'yellow', 'red'] as const) {
         const dis = !!n.locked && v !== 'grey';
         const c = h('button', { class: `cell c-${v}${st === v ? ' on' : ''}${dis ? ' dis' : ''}`, title: `${STL[v]}${st === v ? ' — click again to turn off' : ''}${dis ? ' (locked)' : ''}` });
         c.onclick = (e) => {
@@ -91,7 +91,7 @@ export function createTree(): HTMLElement {
   }
   function render() {
     const rows: HTMLElement[] = []; rec(S.project.tree, 0, rows); list.replaceChildren(...rows);
-    if (!rows.length) list.append(h('div', { class: 'empty' }, 'No sheets match.'));
+    if (!rows.length) list.append(h('div', { class: 'empty' }, S.project.tree.length ? 'No sheets match.' : 'Empty project. Add a folder or sheet with the buttons above.'));
   }
   list.ondragover = (e) => e.preventDefault();
   list.ondrop = (e) => { const id = e.dataTransfer?.getData('text/plain'); if (id) moveNode(id, null, false); };

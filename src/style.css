@@ -1,7 +1,7 @@
 :root {
   --bg:#14171c; --panel:#1a1e25; --panel2:#21262e; --panel3:#2a313b; --line:#2c333d; --line2:#3b4551;
   --fg:#e6e9ee; --dim:#8b95a3; --acc:#3db4f2; --acc-soft:rgba(61,180,242,.16);
-  --grey:#8f98a4; --yellow:#f5c344; --red:#ff5d52;
+  --grey:#c9d0d9; --yellow:#f5c344; --red:#ff5d52;
   --r:7px; --ease:cubic-bezier(.2,.7,.3,1);
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size:13px;
 }

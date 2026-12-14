@@ -1,7 +1,10 @@
 # Sample Project
 
-Dự án mẫu MacPlan: dầm B1 (300×500, C30/37) liên kết cột C1 (400×400) và móng F1.
+Dự án mẫu MacPlan, 4 thư mục chính (chỉ là gợi ý, sửa tự do):
 
-- `sheets/M001` bê tông dầm + cột, `sheets/M002` thép dầm + cột
-- `sheets/M003` bê tông móng, `sheets/M004` lưới thép móng
-- `sheets/L001` layout A3 (làm ở giai đoạn 4)
+- **General**: Details (M001 mặt cắt dầm 300/500), Title blocks (L001 khung tên A3, L002 layout mẫu), Legends (M002), Axis 3D (M003)
+- **Model**: Building A › Ground Floor (M004 dầm B1, M005 cột C1), Foundation (M006 móng F1)
+- **Rebar**: phản chiếu cây Model: M007 thép dầm B1, M008 thép cột C1, M009 thép móng F1
+- **Import**: M010 mẫu DXF giả lập (đường biên + lưới trục)
+
+Chi tiết dầm B1: xem `B1.md`.

@@ -57,7 +57,7 @@ export async function showStart(ctx: StartCtx): Promise<void> {
   const create = h('button', { class: 'btn accent' }, 'Create project');
   create.onclick = () => {
     const b = blankProject();
-    b.project.name = nameI.value.trim() || 'New Project'; b.project.tree[0].name = b.project.name;
+    b.project.name = nameI.value.trim() || 'New Project';
     b.project.units = unitS.value as Units; b.project.annotationScale = parseFloat(scaleS.value);
     go('Creating…', Promise.resolve(b));
   };
