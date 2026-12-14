@@ -8,8 +8,9 @@ const subs: Record<Ev, Set<() => void>> = {
 export const on = (e: Ev | Ev[], fn: () => void) => (Array.isArray(e) ? e : [e]).forEach((x) => subs[x].add(fn));
 export const emit = (...es: Ev[]) => es.forEach((e) => subs[e].forEach((f) => f()));
 
-export type Tool = 'select' | 'line';
-export type LayoutMode = '1' | '2' | '3' | '4';
+export type Tool = 'select' | 'line' | 'polyline' | 'rect' | 'circle' | 'arc' | 'section' | 'move' | 'copy' | 'rotate' | 'trim' | 'extend' | 'offset';
+export interface Sel { sheetId: string; objId: string }
+export type LayoutMode = '1' | '2';
 
 export const S = {
   project: blankProject().project as Project,
@@ -17,11 +18,15 @@ export const S = {
   dirty: false,
   ui: {
     ortho: false, polar: true, snap: true, grid: true, angle: 30,
-    units: 'mm' as Units, layout: '3' as LayoutMode, active: 'plan' as ViewKind,
+    units: 'mm' as Units, layout: '2' as LayoutMode, active: 'plan' as ViewKind,
     tool: 'select' as Tool, mobile: false, treeSel: '' as string, command: 'Select',
   },
-  sel: null as null | { sheetId: string; objId: string },
+  sels: [] as Sel[],
 };
+export const isSel = (sheetId: string, objId: string) => S.sels.some((x) => x.sheetId === sheetId && x.objId === objId);
+export function setSels(l: Sel[]) { S.sels = l; emit('selection'); }
+/** Đối tượng đang chọn (có thể nhiều). */
+export const selObjs = () => S.sels.map((x) => ({ ...x, obj: S.sheets[x.sheetId]?.objects.find((o) => o.id === x.objId)! })).filter((x) => x.obj);
 
 let autosaveFn: (() => void) | null = null;
 export const setAutosave = (f: () => void) => (autosaveFn = f);
@@ -33,7 +38,7 @@ export function touch() {
 }
 
 export function setProject(b: Bundle) {
-  S.project = b.project; S.sheets = b.sheets; S.dirty = false; S.sel = null; history.clear();
+  S.project = b.project; S.sheets = b.sheets; S.dirty = false; S.sels = []; undoSt.length = 0; redoSt.length = 0;
   S.ui.tool = 'select';
   emit('project', 'tree', 'sheets', 'states', 'selection', 'ui');
 }
@@ -90,8 +95,8 @@ export function removeNode(id: string) {
   const ids: string[] = [];
   walk([f.node], (n) => n.type === 'sheet' && ids.push(n.id));
   f.list.splice(f.list.indexOf(f.node), 1);
-  for (const i of ids) { delete S.sheets[i]; delete S.project.states[i]; history.delete(i); }
-  if (S.sel && ids.includes(S.sel.sheetId)) S.sel = null;
+  for (const i of ids) { delete S.sheets[i]; delete S.project.states[i]; }
+  S.sels = S.sels.filter((x) => !ids.includes(x.sheetId));
   changedTree(); emit('states', 'sheets', 'selection');
 }
 export function duplicateNode(id: string) {
@@ -130,7 +135,7 @@ export function setState(id: string, st: SheetState | null): string | null {
   if (st && st !== 'grey' && f.node.locked) return 'Sheet is locked: only grey (view) allowed';
   if (st === 'red') { const r = redId(); if (r && r !== id) S.project.states[r] = 'yellow'; }
   if (st) S.project.states[id] = st; else delete S.project.states[id];
-  if (S.sel && S.sel.sheetId === id && !st) S.sel = null;
+  if (!st) S.sels = S.sels.filter((x) => x.sheetId !== id);
   touch(); emit('states', 'tree', 'sheets', 'selection');
   return null;
 }
@@ -157,29 +162,34 @@ export function setAnnotationScale(v: number) {
 }
 export function setUnits(u: Units) { S.ui.units = u; S.project.units = u; emit('ui'); }
 
-// ---------- undo / redo theo sheet đỏ ----------
-const history = new Map<string, { undo: string[]; redo: string[] }>();
-const hist = (id: string) => { let h = history.get(id); if (!h) history.set(id, (h = { undo: [], redo: [] })); return h; };
-/** Mọi thay đổi hình học của sheet đỏ đi qua đây để có undo/redo. */
-export function editRed(fn: (objs: Obj[]) => void): boolean {
-  const id = redId(); if (!id) return false;
-  const sh = S.sheets[id];
-  const h = hist(id);
-  h.undo.push(JSON.stringify(sh.objects)); h.redo = [];
-  if (h.undo.length > 200) h.undo.shift();
-  fn(sh.objects);
-  touch(); emit('sheets');
+// ---------- chỉnh sửa + undo / redo (một chồng chung, mỗi bước chụp lại các sheet bị đổi) ----------
+type Entry = Record<string, string>; // sheetId → JSON objects trước khi đổi
+const undoSt: Entry[] = [], redoSt: Entry[] = [];
+/** Sheet sửa được: đang đỏ hoặc vàng và không khóa. */
+export const canEdit = (id: string) => { const st = S.project.states[id]; return (st === 'red' || st === 'yellow') && !findNode(id)?.node.locked; };
+/** Mọi thay đổi hình học đi qua đây để có undo/redo. Trả về false nếu không sheet nào sửa được. */
+export function transact(ids: string[], fn: () => void): boolean {
+  const ok = [...new Set(ids)].filter(canEdit);
+  if (!ok.length) return false;
+  const e: Entry = {}; for (const id of ok) e[id] = JSON.stringify(S.sheets[id].objects);
+  undoSt.push(e); if (undoSt.length > 200) undoSt.shift(); redoSt.length = 0;
+  fn(); touch(); emit('sheets');
   return true;
 }
-function applySnapshot(id: string, snap: string) { S.sheets[id].objects = JSON.parse(snap); S.sel = null; touch(); emit('sheets', 'selection'); }
-export function undo() {
-  const id = redId(); if (!id) return; const h = hist(id); const s = h.undo.pop(); if (!s) return;
-  h.redo.push(JSON.stringify(S.sheets[id].objects)); applySnapshot(id, s);
+/** Chỉ sheet đỏ (dùng khi tạo đối tượng mới). */
+export function editRed(fn: (objs: Obj[]) => void): boolean {
+  const id = redId(); if (!id) return false;
+  return transact([id], () => fn(S.sheets[id].objects));
 }
-export function redo() {
-  const id = redId(); if (!id) return; const h = hist(id); const s = h.redo.pop(); if (!s) return;
-  h.undo.push(JSON.stringify(S.sheets[id].objects)); applySnapshot(id, s);
+function swap(from: Entry[], to: Entry[]) {
+  const e = from.pop(); if (!e) return;
+  const cur: Entry = {};
+  for (const id of Object.keys(e)) if (S.sheets[id]) { cur[id] = JSON.stringify(S.sheets[id].objects); S.sheets[id].objects = JSON.parse(e[id]); }
+  to.push(cur); S.sels = S.sels.filter((x) => S.sheets[x.sheetId]?.objects.some((o) => o.id === x.objId));
+  touch(); emit('sheets', 'selection');
 }
+export const undo = () => swap(undoSt, redoSt);
+export const redo = () => swap(redoSt, undoSt);
 export function newObjId(sheet: Sheet, prefix: string) {
   let i = sheet.objects.length + 1;
   while (sheet.objects.some((o) => o.id === prefix + i)) i++;

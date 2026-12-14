@@ -5,7 +5,7 @@ import { h } from './dom';
 import { autosave } from './io';
 import { installShortcuts } from './shortcuts';
 import { emit, on, S, setAutosave } from './store';
-import { applyLayout, root, tabs, zoomExtents } from './viewmgr';
+import { applyLayout, root, tabs, views, zoomExtents } from './viewmgr';
 
 /** Panel có nút thu gọn thành thanh hẹp bên trái/phải; nhớ trạng thái. */
 function collapsible(el: HTMLElement, side: 'left' | 'right', label: string): HTMLElement {
@@ -47,5 +47,5 @@ export function startApp() {
   installShortcuts();
   applyLayout();
   setTimeout(zoomExtents, 120);
-  (window as unknown as { macplan: unknown }).macplan = { S };
+  (window as unknown as { macplan: unknown }).macplan = { S, views };
 }

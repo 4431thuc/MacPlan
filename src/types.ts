@@ -11,7 +11,19 @@ export interface RebarObj {
   grade: string; cover: number; points: V3[]; array?: { count: number; step: V3 };
 }
 export interface LineObj { id: string; type: 'line'; a: V3; b: V3 }
-export type Obj = ConcreteObj | RebarObj | LineObj;
+export interface PolyObj { id: string; type: 'poly'; pts: V3[]; closed: boolean }
+export interface CircleObj { id: string; type: 'circle'; c: V3; r: number }
+/** Cung tròn trong mặt phẳng XY, góc độ ngược chiều kim đồng hồ từ a0 tới a1. */
+export interface ArcObj { id: string; type: 'arc'; c: V3; r: number; a0: number; a1: number }
+/**
+ * Section box (thẳng đứng): đường cắt p1→p2 trên plan, nhìn về phía `side` (+1 = bên trái p1→p2),
+ * độ sâu `depth`, cao từ z0 tới z1. `place` = góc dưới-trái của khung view section trong không gian plan.
+ */
+export interface SectionObj {
+  id: string; type: 'section'; name: string; p1: [number, number]; p2: [number, number];
+  side: 1 | -1; depth: number; z0: number; z1: number; place: [number, number];
+}
+export type Obj = ConcreteObj | RebarObj | LineObj | PolyObj | CircleObj | ArcObj | SectionObj;
 
 export interface Sheet {
   id: string; kind: 'model' | 'layout'; annotationScale: number;

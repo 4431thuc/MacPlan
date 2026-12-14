@@ -112,7 +112,7 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 - ID giữ nguyên tiền tố M (sheet model, gồm cả thép/import/general) và L (layout).
 - 3 ô màu trong cây sheet đặt theo thứ tự **xám · vàng · đỏ**, ô xám sáng hơn.
 
-## 8h. Chi tiết đợt 12: chọn/sửa, công cụ 2D, PDF, section box (chưa code)
+## 8h. Chi tiết đợt 12: chọn/sửa, công cụ 2D, PDF, section box (đã code V0.4.0)
 
 **Chọn và sửa thuộc tính**: sửa trực tiếp trong panel phải (tên, kích thước, mác bê tông, Ø, bước/số lượng, cover…), có undo/redo theo sheet đỏ.
 
@@ -131,6 +131,8 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 - Lưu section thành đối tượng của sheet (loại `section`: hộp, hướng nhìn, tên) để tham chiếu từ layout.
 
 **Thứ tự đề xuất**: (1) chọn + sửa panel + Move/Copy/Rotate; (2) Polyline/Rectangle/Circle/Arc + Trim/Extend/Offset; (3) section box + view trong plan; (4) PDF dim + khổ giấy + hướng.
+
+**Triển khai V0.4.0 (đợt 12):** undo/redo dùng chung (mỗi bước chụp lại objects của mọi sheet bị đổi, thay cho "theo sheet đỏ"); `SectionObj {p1,p2,side,depth,z0,z1,place}` với khung u (p1→p2), w (hướng nhìn), v = Z; `section.ts` tính phần cắt, cạnh thấy/khuất, thép dot/end/inplane/behind; `draw.ts` dùng chung cho canvas và PDF. Hạn chế: chỉ mặt cắt đứng, Trim/Extend chỉ cho line, đặt thép trong section để sau, hộp bê tông chỉ xoay bội số 90°.
 
 ## 9. Còn mở (hỏi khi tới giai đoạn)
 

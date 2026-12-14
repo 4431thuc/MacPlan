@@ -26,4 +26,4 @@ Trình duyệt desktop Chrome/Edge để mở/lưu thư mục dự án trực ti
 
 ## Phím tắt mặc định
 
-Ctrl+S lưu · Ctrl+Z/Y undo/redo · L vẽ line · V chọn · F8 ortho · F10 góc snap · F3 snap · F7 lưới · Z zoom extents · Esc huỷ · Del xoá · Ctrl+P xuất PDF. Đổi trong File › Shortcuts.
+Ctrl+S lưu · Ctrl+Z/Y undo/redo · V chọn · L line · P polyline · R rectangle · C circle · A arc · S section · M move · K copy · Q rotate · T trim · X extend · O offset · Ctrl+A chọn hết · F8 ortho · F10 góc snap · F3 snap · F7 lưới · Z zoom extents · Alt+1/Alt+2 một/hai cửa sổ · Esc huỷ · Del xoá · Ctrl+P xuất PDF. Đổi trong File › Shortcuts.
