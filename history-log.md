@@ -3,3 +3,18 @@
 - Bổ sung vào SPEC.md các quyết định chi tiết: schema sheet, undo/autosave, snap, thép chuẩn, cover theo nhóm thép, view, section.
 - Thêm mục 8b SPEC.md: chi tiết giai đoạn 1 (thư mục dự án, cây sheet, panel, vùng vẽ).
 - Thêm HANDOFF.md: tóm tắt trao đổi để mở phiên khác làm tiếp.
+
+## 14.12.2026 - V1.1.0
+- Chốt 3 mục còn mở của giai đoạn 1 (SPEC.md mục 8c): ID sheet = số + tiền tố loại (M001/L001), ribbon dựng đủ khung tab (nút chưa làm bị mờ), phím tắt mặc định kiểu CAD + trang Settings để đổi phím.
+- HANDOFF.md: cập nhật việc đang dở, đánh dấu sẵn sàng code giai đoạn 1.
+
+## 14.12.2026 - V1.2.0
+- Thêm SPEC.md mục 8d: status bar mỗi cửa sổ view, tỉ lệ view 2D là tỉ lệ annotation (không phải zoom), góc snap chọn trước cho con trỏ khi vẽ/move.
+
+## 14.12.2026 - V1.3.0 (app V0.1.0)
+- Code giai đoạn 1: Vite + TypeScript + three.js. Ribbon đủ tab, cây sheet (xám/vàng/đỏ/off, kéo thả, đổi tên, khóa, ẩn, lọc), 4 cửa sổ Plan/Section A/Section B/3D chia được, status bar, tỉ lệ annotation, góc snap, ortho, dynamic input (Length, Tab, Angle), vẽ Line, undo/redo theo sheet đỏ, autosave IndexedDB, mở/lưu thư mục hoặc file bundle.
+- Dự án mẫu (`public/sample-project`): 4 sheet model/thép + 1 layout, notes, export.
+- Xuất PDF vector (A3) và danh sách thép (dialog + CSV). Trang Settings đổi phím tắt.
+- Giao diện điện thoại (viewer) và workflow deploy GitHub Pages khi push vào `main`.
+- Thêm README.md và SPEC mục 8e.
+

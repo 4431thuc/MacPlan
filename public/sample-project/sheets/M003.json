@@ -1,0 +1,25 @@
+{
+ "id": "M003",
+ "kind": "model",
+ "annotationScale": 50,
+ "objects": [
+  {
+   "id": "F1",
+   "type": "concrete",
+   "kind": "footing",
+   "name": "F1",
+   "min": [
+    -1000,
+    -650,
+    -3100
+   ],
+   "size": [
+    1600,
+    1600,
+    600
+   ],
+   "grade": "C25/30",
+   "exposure": "XC2"
+  }
+ ]
+}
