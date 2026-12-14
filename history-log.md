@@ -28,3 +28,6 @@
 - Dự án mẫu tổ chức lại thành 4 thư mục chính: General, Model, Rebar, Import (SPEC 8g). Tách model theo cấu kiện (M004–M006), thép theo cấu kiện (M007–M009), thêm detail, legend, axis 3D, title block, mẫu DXF.
 - Cây sheet: 3 ô màu đổi thứ tự xám · vàng · đỏ, ô xám sáng hơn. Dự án trống để cây rỗng, sheet/thư mục thêm được ở gốc.
 
+## 14.12.2026 - V1.6.0
+- Chốt đợt hỏi 12 (SPEC 8h): sửa thuộc tính trong panel, đủ 4 nhóm công cụ 2D, PDF thêm dim/nhãn thép/khổ giấy/hướng, abs để cuối, và thiết kế section box thay Section A/B cố định (hộp 3D + hướng nhìn, thể hiện trong plan, hatch + nét cắt/thấy/khuất, layout tham chiếu section + tỉ lệ riêng).
+

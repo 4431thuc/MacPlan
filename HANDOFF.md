@@ -28,5 +28,8 @@ Web vẽ thép giống Allplan, nền three.js. Lưu dữ liệu dạng html, md
 - Code nằm ở nhánh `claude/clever-hypatia-vj13j2`, chưa merge vào `main`. Để deploy: merge vào `main`, bật Settings › Pages › Source = GitHub Actions.
 - Đã chốt (SPEC 8c): ID sheet M001/L001, ribbon đủ khung tab, phím tắt mặc định + trang Settings đổi phím. Đợt 8 (SPEC 8d): status bar, tỉ lệ annotation, góc snap. **Không còn câu hỏi mở: sẵn sàng code giai đoạn 1.**
 
+## Bước tiếp theo (SPEC 8h)
+Giai đoạn 1 đã merge vào `main` và deploy được (https://4431thuc.github.io/MacPlan/). Còn tinh chỉnh: chọn/sửa panel + Move/Copy/Rotate, rồi công cụ 2D còn lại, rồi section box, rồi PDF dim/khổ giấy. Abs để giai đoạn gần cuối.
+
 ## Quy tắc người dùng
 Trao đổi bằng tiếng Việt; ghi mọi thay đổi vào `history-log.md` (có mã semver); dùng skill `ponytail` mức `full`.

@@ -112,6 +112,26 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 - ID giữ nguyên tiền tố M (sheet model, gồm cả thép/import/general) và L (layout).
 - 3 ô màu trong cây sheet đặt theo thứ tự **xám · vàng · đỏ**, ô xám sáng hơn.
 
+## 8h. Chi tiết đợt 12: chọn/sửa, công cụ 2D, PDF, section box (chưa code)
+
+**Chọn và sửa thuộc tính**: sửa trực tiếp trong panel phải (tên, kích thước, mác bê tông, Ø, bước/số lượng, cover…), có undo/redo theo sheet đỏ.
+
+**Công cụ 2D cần thêm** (cả bốn nhóm): Move/Copy/Rotate (snap + nhập số); Polyline + Rectangle; Circle + Arc (cần cho thanh cong sau này); Trim/Extend/Offset.
+
+**PDF**: thêm kích thước (dim) và nhãn thép; chọn khổ A0–A4 và hướng giấy. Chưa cần: chọn nhiều view/nhiều trang, ô thông tin khung tên (để sau, kèm layout).
+
+**Abs / danh sách thép chi tiết**: chưa quan tâm, làm ở giai đoạn gần cuối (giữ bảng thép đơn giản hiện tại).
+
+**Section box (thay Section A/B cố định)**, kiểu Allplan:
+- Section là một **khối hộp 3D** bao một vùng, có **một hướng nhìn** (một phía). Hộp được đặt lên mặt bằng (hiện đường bao + mũi tên hướng nhìn trên plan, có tên A, B, C…). Hiển thị mọi đối tượng nằm gọn trong hộp theo hướng nhìn đã định.
+- Section được **thể hiện chung trong cửa sổ Plan**: kết quả section đặt thành khung view ngay trong không gian 2D của plan (cạnh model, có tiêu đề), thay cho hai cửa sổ Section A/B hiện nay (cửa sổ Plan, 3D còn lại; sẽ bỏ nút Section A/B cố định).
+- Nội dung hình section: **phần cắt bê tông có hatch**; **thép phân biệt cắt/thấy** (thanh cắt ngang = vòng đặc đúng Ø, thanh nằm trong mặt cắt = nét dày, thanh phía sau = nét mảnh); có **nét khuất (nét đứt)**.
+- Tính lại 2D từ model 3D (cắt hình học hộp bê tông và polyline thép), không lưu hình tĩnh.
+- **Layout** cắt ghép nhiều view từ plan: mỗi viewport **tham chiếu mã section** (hoặc plan) kèm **tỉ lệ riêng**; sửa model/thép thì viewport tự cập nhật.
+- Lưu section thành đối tượng của sheet (loại `section`: hộp, hướng nhìn, tên) để tham chiếu từ layout.
+
+**Thứ tự đề xuất**: (1) chọn + sửa panel + Move/Copy/Rotate; (2) Polyline/Rectangle/Circle/Arc + Trim/Extend/Offset; (3) section box + view trong plan; (4) PDF dim + khổ giấy + hướng.
+
 ## 9. Còn mở (hỏi khi tới giai đoạn)
 
 Hình học chi tiết từng cấu kiện xoắn/spline, bảng đầu liên kết, hình uốn BS8666/DIN, template khung tên, format abs (chờ repo abs viewer).
