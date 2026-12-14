@@ -1,0 +1,85 @@
+{
+ "app": "MacPlan",
+ "format": 1,
+ "name": "Sample Project",
+ "units": "mm",
+ "annotationScale": 50,
+ "counters": {
+  "M": 4,
+  "L": 1,
+  "F": 5
+ },
+ "tree": [
+  {
+   "type": "folder",
+   "id": "F001",
+   "name": "Sample Project",
+   "open": true,
+   "children": [
+    {
+     "type": "folder",
+     "id": "F002",
+     "name": "Building A",
+     "open": true,
+     "children": [
+      {
+       "type": "folder",
+       "id": "F003",
+       "name": "Ground Floor",
+       "open": true,
+       "children": [
+        {
+         "type": "sheet",
+         "id": "M001",
+         "name": "Concrete: beam B1 + column C1"
+        },
+        {
+         "type": "sheet",
+         "id": "M002",
+         "name": "Rebar: beam B1 + column C1"
+        }
+       ]
+      },
+      {
+       "type": "folder",
+       "id": "F004",
+       "name": "Foundation",
+       "open": true,
+       "children": [
+        {
+         "type": "sheet",
+         "id": "M003",
+         "name": "Concrete: footing F1"
+        },
+        {
+         "type": "sheet",
+         "id": "M004",
+         "name": "Rebar: footing F1 mesh"
+        }
+       ]
+      },
+      {
+       "type": "folder",
+       "id": "F005",
+       "name": "Layouts",
+       "open": true,
+       "children": [
+        {
+         "type": "sheet",
+         "id": "L001",
+         "name": "A3 - Beam B1 general arrangement"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "states": {
+  "M001": "grey",
+  "M002": "red",
+  "M003": "grey",
+  "M004": "yellow"
+ }
+}

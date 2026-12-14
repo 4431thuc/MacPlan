@@ -1,0 +1,43 @@
+{
+ "id": "M001",
+ "kind": "model",
+ "annotationScale": 50,
+ "objects": [
+  {
+   "id": "B1",
+   "type": "concrete",
+   "kind": "beam",
+   "name": "B1",
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    4000,
+    300,
+    500
+   ],
+   "grade": "C30/37",
+   "exposure": "XC1"
+  },
+  {
+   "id": "C1",
+   "type": "concrete",
+   "kind": "column",
+   "name": "C1",
+   "min": [
+    -400,
+    -50,
+    -2500
+   ],
+   "size": [
+    400,
+    400,
+    3000
+   ],
+   "grade": "C30/37",
+   "exposure": "XC1"
+  }
+ ]
+}

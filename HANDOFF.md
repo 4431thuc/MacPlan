@@ -7,7 +7,7 @@ Web vẽ thép giống Allplan, nền three.js. Lưu dữ liệu dạng html, md
 
 ## Đã làm
 - Hỏi trắc nghiệm 6 đợt, chốt toàn bộ quyết định (xem SPEC.md mục 1, 8, 8b).
-- Chưa có dòng code nào. Repo chỉ có `SPEC.md`, `history-log.md`, `HANDOFF.md`.
+- Giai đoạn 1 đã code xong (V0.1.0, xem SPEC 8e và README.md). `npm run dev` để chạy, `npm run build` để build.
 
 ## Tóm tắt quyết định
 - Vite + TypeScript + three.js; File System Access API (Chrome/Edge).
@@ -21,11 +21,11 @@ Web vẽ thép giống Allplan, nền three.js. Lưu dữ liệu dạng html, md
 - Xuất: MVP PDF vector; sau đó báo cáo PDF/XLSX/CSV, IFC4 (chừa import), DXF trước DWG sau; abs thép chừa chỗ, chờ repo abs viewer của người dùng.
 
 ## Lộ trình
-1. Khung app + file + sheet (cây, trạng thái, mở/lưu JSON, vùng vẽ Plan/Section/3D có lưới, orbit, line 2D thử) ← **giai đoạn tiếp theo**
-2. Cấu kiện 3D → 3. Đặt thép → 4. Layout + PDF → 5. Abs/Excel/báo cáo → 6. IFC/DXF
+1. Khung app + file + sheet ✅ (V0.1.0)
+2. Cấu kiện 3D ← **giai đoạn tiếp theo** → 3. Đặt thép → 4. Layout + PDF → 5. Abs/Excel/báo cáo → 6. IFC/DXF
 
 ## Việc đang dở
-- Commit đã tạo trên máy nhưng **chưa push được** lên `origin/main`: thiếu đăng nhập GitHub (chạy `gh auth login` rồi `git push origin main`).
+- Code nằm ở nhánh `claude/clever-hypatia-vj13j2`, chưa merge vào `main`. Để deploy: merge vào `main`, bật Settings › Pages › Source = GitHub Actions.
 - Đã chốt (SPEC 8c): ID sheet M001/L001, ribbon đủ khung tab, phím tắt mặc định + trang Settings đổi phím. Đợt 8 (SPEC 8d): status bar, tỉ lệ annotation, góc snap. **Không còn câu hỏi mở: sẵn sàng code giai đoạn 1.**
 
 ## Quy tắc người dùng

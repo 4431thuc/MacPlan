@@ -85,6 +85,15 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 - **Tỉ lệ view 2D = tỉ lệ annotation**, KHÔNG phải zoom. Quyết định cỡ chữ, label, kích thước (dim), ký hiệu, độ dày nét của bản vẽ: cỡ trên giấy × tỉ lệ = cỡ trong model (vd text 2.5 mm giấy ở 1:50 = 125 mm model). Zoom chuột chỉ đổi cách nhìn, không đổi tỉ lệ. Chọn từ dropdown 1:1, 1:5, 1:10, 1:20, 1:25, 1:50, 1:100, 1:200, 1:500 hoặc nhập tùy ý. Lưu theo view/sheet trong JSON; layout (giai đoạn 4) dùng lại cùng tỉ lệ cho viewport.
 - **Góc snap cho con trỏ**: người dùng chọn trước một góc (0–360°, 0° = +X, ngược chiều kim đồng hồ) trong status bar; khi vẽ hoặc move, con trỏ tự hút và khóa dọc theo tia góc đó từ điểm gốc (kèm thước/đường dẫn hiển thị), để vẽ thẳng đúng hướng. Giai đoạn 1: một góc chọn trước + hướng ngược lại (+180°); dự phòng ô bước tăng (vd 15°) để mở rộng thành polar. Vẫn nhập tay Length/Angle bằng dynamic input (Tab đổi ô, Enter xác nhận) và ghi đè được góc snap. Ortho (F8) = trường hợp riêng với góc 0°/90°.
 
+## 8e. Giai đoạn 1 đã làm (V0.1.0, đợt 9)
+
+- **Web PC là chính**, điện thoại dùng để xem: màn hình ≤ 860 px chuyển sang chế độ viewer (1 cửa sổ + thanh tab Plan/Section A/Section B/3D, cây sheet dạng ngăn kéo, ẩn công cụ vẽ). Vẫn xuất PDF và danh sách thép được trên điện thoại.
+- **Dự án mẫu** trong `public/sample-project/`: cây `Sample Project > Building A > Ground Floor / Foundation / Layouts`; model M001 (dầm B1 + cột C1), thép M002 (5 pos), model M003 (móng F1), thép M004 (lưới móng), layout L001 (chờ giai đoạn 4). Trạng thái mẫu: M002 đỏ, M004 vàng, M001/M003 xám.
+- **Kỹ thuật**: 3D dùng three.js (Z hướng lên, orbit); Plan/Section vẽ bằng Canvas 2D (nét dày, chữ, dim, hatch sau này, và cùng hình học với PDF). 4 loại view: Plan (XY), Section A (XZ), Section B (YZ), 3D. Section hiện là hình chiếu, chưa phải mặt cắt vẽ trên plan (làm ở giai đoạn 2–3).
+- **Thêm so với kế hoạch**: trạng thái "Off" (sheet không hiển thị); khóa sheet chỉ cho xám; bundle 1 file `.macplan.json` để mở/lưu khi trình duyệt không có File System Access API (Firefox, Safari, điện thoại); xuất PDF vector (khổ A3, tỉ lệ = annotation scale, tự tăng tỉ lệ nếu không vừa) và bảng thép CSV/dialog (chỉ tính sheet vàng + đỏ).
+- **Chưa làm ở giai đoạn 1**: chọn/sửa thuộc tính trong panel, di chuyển (move), hatch bê tông, dim trong PDF, layout thật, XLSX, IFC, DXF, abs.
+- **Deploy**: `.github/workflows/deploy.yml` build Vite và đưa lên GitHub Pages mỗi khi push vào `main`. Vite `base: './'` nên chạy ở mọi đường dẫn.
+
 ## 9. Còn mở (hỏi khi tới giai đoạn)
 
 Hình học chi tiết từng cấu kiện xoắn/spline, bảng đầu liên kết, hình uốn BS8666/DIN, template khung tên, format abs (chờ repo abs viewer).
