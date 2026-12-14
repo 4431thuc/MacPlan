@@ -1,0 +1,71 @@
+# MacPlan — SPEC (bản nháp 1)
+
+Web vẽ thép bê tông cốt thép theo kiểu Allplan. Cập nhật: 14.12.2026.
+
+## 1. Quyết định đã chốt
+
+| Mục | Quyết định |
+|---|---|
+| Stack | Vite + TypeScript + three.js |
+| File | File System Access API (Chrome/Edge), fallback import/export |
+| Dữ liệu | `.json` = gốc, `.md` = ghi chú/báo cáo, `.html` = bản xem tĩnh |
+| Tiêu chuẩn | Eurocode / DIN (B500, DIN 1045, hình uốn BS8666/DIN) |
+| UI | Tiếng Anh (MVP), ribbon trên, cây sheet bên trái, thuộc tính bên phải; chuỗi tách ra file ngôn ngữ |
+| Đơn vị | mm, cm, m; góc 0–360° |
+| Nhập hình học | View 2D plan + section, đặt thép trong mặt cắt, 3D hiển thị song song |
+| MVP | Model 3D bê tông + đặt thép + layout + PDF vector |
+
+## 2. Cấu trúc sheet (building structure)
+
+- Cây nhiều cấp: Project > Building > Storey > Sheet (số).
+- Mỗi sheet = 1 file JSON. Trạng thái:
+  - **Xám** = chỉ xem (hiển thị, không sửa)
+  - **Vàng** = sửa (edit)
+  - **Đỏ** = tạo + sửa (active)
+- Quy tắc: nhiều xám, nhiều vàng, **chỉ 1 đỏ**.
+- Layout là loại sheet riêng (trang in), không nằm trong cây model.
+
+## 3. Cấu kiện bê tông
+
+Dầm, cột (nhiều tiết diện), sàn/bản (có độ dốc), móng, tường (thường, tam giác, hình thang), cầu thang (treppen), ramp dốc, ramp xoắn, cầu thang xoắn, cọc có thép xoắn.
+
+## 4. Đặt thép
+
+Thanh đơn lẻ (polyline), thanh cong theo bán kính, thanh spline, thép xoắn, nhóm theo khoảng cách, nhóm biến thiên, đai (dầm/cột, có bước), lưới thép (mesh), các loại đầu liên kết, sản phẩm liên kết thép (khai báo nhà sản xuất, loại, kiểu liên kết, hình dạng).
+
+## 5. Layout (bản vẽ in)
+
+Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư viện template: để sau.
+
+## 6. Xuất
+
+| Giai đoạn | Định dạng |
+|---|---|
+| MVP | PDF vector (jsPDF/pdf-lib, dựng từ hình học 2D) |
+| Sau | Báo cáo model/block/object: PDF, XLSX, CSV |
+| Sau | IFC4 (IfcReinforcingBar/Mesh + cấu kiện, web-ifc), **chừa chỗ cho import IFC** |
+| Sau | DXF trước, DWG sau (cần converter ngoài) |
+| Sau | Abs thép (bảng kê: hình uốn, chiều dài, mác, pos, khối lượng) dựa trên toàn bộ thép của các sheet vàng + đỏ đang link. **Chỉ chừa chỗ**; làm sau khi tham khảo repo abs viewer của người dùng |
+
+## 7. Lộ trình
+
+1. Khung app + file + sheet (cây, 3 trạng thái, mở/lưu JSON)
+2. Cấu kiện 3D
+3. Đặt thép
+4. Layout + PDF
+5. Abs / Excel / báo cáo
+6. IFC / DXF (+ import IFC)
+
+## 8. Quyết định chi tiết (đợt 2)
+
+- **Schema sheet JSON**: danh sách object (cấu kiện, thép, 2D) có `id` duy nhất; thép tham chiếu host qua `hostId`, host được phép ở sheet khác (thấy khi sheet host được link).
+- **Undo/redo**: theo sheet đỏ. Autosave vào IndexedDB, ghi file khi bấm Save.
+- **Snap**: điểm cuối, trung điểm, giao điểm, lưới; nhập số bằng bàn phím (dynamic input); ortho/polar; snap lên mặt/cạnh cấu kiện 3D (làm sau).
+- **Thép**: B500B, Ø 6-8-10-12-14-16-20-25-28-32-40, bảng cấu hình sửa được trong project.
+- **Cover**: theo **từng nhóm thép**, người dùng chỉnh được; không ràng buộc với host. Mác bê tông, cấp phơi nhiễm chỉ là **attribute** của cấu kiện, không ảnh hưởng thép.
+- **View**: chia 2–4 cửa sổ (Plan, Section, 3D), kéo đổi kích thước; section định nghĩa bằng mặt phẳng cắt vẽ trên plan.
+- **Section trong layout**: tính lại 2D từ model 3D (cắt hình học), nét thấy/khuất, hatch bê tông, liên kết với model.
+
+## 9. Còn mở (hỏi khi tới giai đoạn)
+
+Hình học chi tiết từng cấu kiện xoắn/spline, bảng đầu liên kết, hình uốn BS8666/DIN, template khung tên, format abs (chờ repo abs viewer).
