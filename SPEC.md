@@ -79,6 +79,12 @@ Khổ A0–A4, khung tên, nhiều viewport (plan/section/3D), tỉ lệ. Thư v
 - **Ribbon**: dựng đủ khung tab File / Model / Reinforcement / Layout / Export. Nút chưa làm hiển thị mờ (disabled), bật dần theo giai đoạn. Giai đoạn 1 chỉ nút File (New/Open/Save), View (chia cửa sổ, lưới, snap), Draw (Line) chạy thật.
 - **Phím tắt**: có bộ mặc định kiểu Allplan/CAD (Ctrl+S/Z/Y, L = Line, F8 ortho, F3 snap, Esc huỷ lệnh, Del xoá, chuột giữa pan/orbit). Có trang **Settings > Shortcuts** để đổi phím; ánh xạ lưu riêng (localStorage + xuất/nhập JSON), lệnh tra theo `commandId`, không gắn cứng phím vào code.
 
+## 8d. Status bar, tỉ lệ annotation, góc snap (đợt 8)
+
+- **Status bar** ở đáy mỗi cửa sổ view (Plan/Section/3D), gồm: tọa độ con trỏ X,Y (theo đơn vị đang chọn); góc + khoảng cách từ điểm đầu lệnh tới con trỏ; nút bật/tắt Ortho, Polar, Snap, Grid (F8/F3); tên sheet đỏ + lệnh đang chạy; tỉ lệ annotation hiện hành. Chuỗi tách ra file ngôn ngữ.
+- **Tỉ lệ view 2D = tỉ lệ annotation**, KHÔNG phải zoom. Quyết định cỡ chữ, label, kích thước (dim), ký hiệu, độ dày nét của bản vẽ: cỡ trên giấy × tỉ lệ = cỡ trong model (vd text 2.5 mm giấy ở 1:50 = 125 mm model). Zoom chuột chỉ đổi cách nhìn, không đổi tỉ lệ. Chọn từ dropdown 1:1, 1:5, 1:10, 1:20, 1:25, 1:50, 1:100, 1:200, 1:500 hoặc nhập tùy ý. Lưu theo view/sheet trong JSON; layout (giai đoạn 4) dùng lại cùng tỉ lệ cho viewport.
+- **Góc snap cho con trỏ**: người dùng chọn trước một góc (0–360°, 0° = +X, ngược chiều kim đồng hồ) trong status bar; khi vẽ hoặc move, con trỏ tự hút và khóa dọc theo tia góc đó từ điểm gốc (kèm thước/đường dẫn hiển thị), để vẽ thẳng đúng hướng. Giai đoạn 1: một góc chọn trước + hướng ngược lại (+180°); dự phòng ô bước tăng (vd 15°) để mở rộng thành polar. Vẫn nhập tay Length/Angle bằng dynamic input (Tab đổi ô, Enter xác nhận) và ghi đè được góc snap. Ortho (F8) = trường hợp riêng với góc 0°/90°.
+
 ## 9. Còn mở (hỏi khi tới giai đoạn)
 
 Hình học chi tiết từng cấu kiện xoắn/spline, bảng đầu liên kết, hình uốn BS8666/DIN, template khung tên, format abs (chờ repo abs viewer).

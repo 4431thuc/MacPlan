@@ -26,7 +26,7 @@ Web vẽ thép giống Allplan, nền three.js. Lưu dữ liệu dạng html, md
 
 ## Việc đang dở
 - Commit đã tạo trên máy nhưng **chưa push được** lên `origin/main`: thiếu đăng nhập GitHub (chạy `gh auth login` rồi `git push origin main`).
-- Đã chốt (SPEC 8c): ID sheet M001/L001, ribbon đủ khung tab, phím tắt mặc định + trang Settings đổi phím. **Không còn câu hỏi mở: sẵn sàng code giai đoạn 1.**
+- Đã chốt (SPEC 8c): ID sheet M001/L001, ribbon đủ khung tab, phím tắt mặc định + trang Settings đổi phím. Đợt 8 (SPEC 8d): status bar, tỉ lệ annotation, góc snap. **Không còn câu hỏi mở: sẵn sàng code giai đoạn 1.**
 
 ## Quy tắc người dùng
 Trao đổi bằng tiếng Việt; ghi mọi thay đổi vào `history-log.md` (có mã semver); dùng skill `ponytail` mức `full`.

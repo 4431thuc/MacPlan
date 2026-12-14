@@ -7,3 +7,7 @@
 ## 14.12.2026 - V1.1.0
 - Chốt 3 mục còn mở của giai đoạn 1 (SPEC.md mục 8c): ID sheet = số + tiền tố loại (M001/L001), ribbon dựng đủ khung tab (nút chưa làm bị mờ), phím tắt mặc định kiểu CAD + trang Settings để đổi phím.
 - HANDOFF.md: cập nhật việc đang dở, đánh dấu sẵn sàng code giai đoạn 1.
+
+## 14.12.2026 - V1.2.0
+- Thêm SPEC.md mục 8d: status bar mỗi cửa sổ view, tỉ lệ view 2D là tỉ lệ annotation (không phải zoom), góc snap chọn trước cho con trỏ khi vẽ/move.
+
