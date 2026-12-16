@@ -39,3 +39,6 @@
 - Bỏ cửa sổ Section A/B và layout 3–4 cửa sổ; còn Plan + 3D (1 hoặc 2 cửa sổ). Undo/redo dùng chung cho mọi sheet bị đổi.
 - PDF: hộp thoại chọn khổ A0–A4 và hướng giấy; bản vẽ có dim, nhãn thép, section; tỉ lệ = annotation scale.
 - Hạn chế đã biết: section chỉ dạng mặt cắt đứng; nét khuất bỏ qua che khuất của chính khối; Trim/Extend chỉ cho line; chưa đặt thép trong cửa sổ section; abs/list thép chi tiết để cuối.
+
+## 15.12.2026 - V1.8.0
+- Ribbon gọn: nút chỉ còn icon SVG nhỏ (28px), xếp 2 hàng mỗi nhóm; hover hiện tooltip gồm tên, phím tắt và hướng dẫn nhanh một dòng. Nút chưa làm vẫn hover xem được.
